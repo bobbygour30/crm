@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { pinLookupResponse } from "../lob/pinLookup";
 import {
   FaPencilAlt,
   FaTrash,
@@ -288,7 +289,7 @@ function UserManagement() {
     setPinFetchError("");
     
     try {
-      const response = await fetch(`https://api.postalpincode.in/pincode/${pinCode}`);
+      const response = await pinLookupResponse(pinCode); // via our server (works on phones)
       const data = await response.json();
       
       if (data && data[0]?.Status === "Success" && data[0].PostOffice && data[0].PostOffice.length > 0) {
@@ -317,7 +318,7 @@ function UserManagement() {
     setPinFetchError("");
     
     try {
-      const response = await fetch(`https://api.postalpincode.in/pincode/${pinCode}`);
+      const response = await pinLookupResponse(pinCode); // via our server (works on phones)
       const data = await response.json();
       
       if (data && data[0]?.Status === "Success" && data[0].PostOffice && data[0].PostOffice.length > 0) {

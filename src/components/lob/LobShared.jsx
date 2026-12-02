@@ -1,4 +1,5 @@
 export const YES_NO = ["Yes", "No"];
+import { pinLookupResponse } from "./pinLookup";
 export const GENDERS = ["Male", "Female", "Other"];
 export const MARITAL = ["Single", "Married", "Divorced", "Widowed"];
 export const QUALIFICATIONS = ["10th", "12th", "Graduate", "Post Graduate", "Professional", "Other"];
@@ -52,7 +53,7 @@ export const stripFiles = (obj) => JSON.stringify(obj, (k, v) => (v instanceof F
 
 export const fetchPinInfo = async (pin) => {
   try {
-    const r = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+    const r = await pinLookupResponse(pin);
     const d = await r.json();
     if (d?.[0]?.Status === "Success" && d[0].PostOffice?.length) {
       const p = d[0].PostOffice[0];
@@ -69,7 +70,7 @@ export const inputCls = (err) =>
 
 export const Field = ({ label, required, error, hint, className = "", children }) => (
   <div className={className}>
-    <label className="text-xs font-medium text-gray-700">
+    <label className="text-sm font-medium text-gray-700">
       {label}
       {required && <span className="text-red-500"> *</span>}
     </label>
